@@ -54,7 +54,7 @@ if (!is_array($lead)) {
 
 // Ignore automated submissions caught by the hidden honeypot field.
 if (field($lead, 'website') !== '') {
-    reply(200, ['ok' => true]);
+    fail(400, 'Unable to process this enquiry. Please try again.');
 }
 
 $name = field($lead, 'name', 120);
@@ -110,7 +110,7 @@ if (!is_array($result)) {
 }
 
 $saved = ($result['ok'] ?? false) === true
-    || in_array($result['result'] ?? '', ['success', 'spam_ignored'], true);
+    || ($result['result'] ?? '') === 'success';
 if (!$saved) {
     $upstreamError = (string) ($result['error'] ?? '');
     error_log('Lead forwarding rejected: ' . $upstreamError);

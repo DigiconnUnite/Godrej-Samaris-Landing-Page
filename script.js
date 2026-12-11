@@ -294,6 +294,7 @@ if (document.fonts) document.fonts.ready.then(fit);
 /* Lead form validation */
 const form = $("#lead-form");
 const formStatus = form.querySelector(".ms");
+const thankYouDialog = $("#thank-you-dialog");
 
 const scrollToBookForm = (presetInterest, presetMessage) => {
     if (presetInterest) $("#lead-form-Interest").value = presetInterest;
@@ -350,8 +351,9 @@ form.onsubmit = async (e) => {
         if (!response.ok || !result.ok) {
             throw new Error(result.error || "Lead submission failed.");
         }
-        formStatus.textContent = "Thank you! Your enquiry has been submitted.";
         form.reset();
+        formStatus.textContent = "";
+        thankYouDialog.showModal();
     } catch (error) {
         formStatus.textContent =
             "We could not submit your enquiry. Please try again or call us.";
@@ -359,6 +361,11 @@ form.onsubmit = async (e) => {
         submitButton.disabled = false;
     }
 };
+
+$("#close-thank-you").addEventListener("click", () => thankYouDialog.close());
+thankYouDialog.addEventListener("click", (event) => {
+    if (event.target === thankYouDialog) thankYouDialog.close();
+});
 
 document.querySelectorAll(".policy-link, .ct-disclosure-link").forEach((link) => {
     link.addEventListener("click", (event) => {

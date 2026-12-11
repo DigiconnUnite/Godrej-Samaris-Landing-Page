@@ -33,6 +33,7 @@ body {
     color: var(--ink);
     background: var(--bg);
     overflow-x: hidden;
+    min-width: 320px;
 }
 
 a {
@@ -404,12 +405,12 @@ nav a.on {
 }
 
 .fcard h3 {
-    font-size: 24px;
+    font-size: 20px;
     margin-bottom: 4px;
 }
 
 .fcard p {
-    font-size: 13px;
+    font-size: 11px;
     color: var(--mu);
     margin-bottom: 14px;
     line-height: 1.5;
@@ -899,6 +900,64 @@ textarea.fld {
 .legal-dialog-body a {
     text-decoration: underline;
     text-underline-offset: 2px;
+}
+
+.thank-you-dialog {
+    width: min(440px, calc(100% - 32px));
+    margin: auto;
+    padding: 38px 34px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    background: var(--ch);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+}
+
+.thank-you-dialog::backdrop {
+    background: rgba(20, 20, 19, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.thank-you-mark {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24px;
+}
+
+.thank-you-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #d8c5a7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.thank-you-dialog h2 {
+    font-family: var(--serif);
+    font-size: clamp(29px, 7vw, 38px);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.thank-you-dialog p {
+    max-width: 320px;
+    margin: 14px auto 24px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.thank-you-close {
+    min-width: 150px;
+    justify-content: center;
 }
 
 
@@ -1827,6 +1886,13 @@ footer a:hover {
     }
 }
 
+@media (max-width: 625px) {
+    .hbt .btn {
+        flex: 1;
+        padding: 13px 14px;
+    }
+}
+
 @media (max-width: 620px) {
     .fld {
         font-size: 16px;
@@ -1845,10 +1911,6 @@ footer a:hover {
     }
     .sts {
         gap: 22px;
-    }
-    .hbt .btn {
-        flex: 1;
-        padding: 13px 14px;
     }
     .fs>div {
         padding: 4px 14px;
@@ -1909,6 +1971,12 @@ footer a:hover {
     }
     .gm-legend-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 475px) {
+    .hbt {
+        flex-direction: column;
     }
 }
 

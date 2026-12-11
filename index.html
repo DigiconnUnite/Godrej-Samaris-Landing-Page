@@ -119,14 +119,14 @@
                     </div>
 
                     <div class="fcard" id="book">
-                        <h3>Book Your Dream Home Today</h3>
+                        <h3>Enquiry Your Dream Home Today</h3>
                         <p>
                             Get in touch with our team for site visit, pricing and floor plan details.
                         </p>
                         <form id="lead-form" novalidate>
                             <div class="hp-field" aria-hidden="true">
                                 <label for="lead-form-Website">Leave this field blank</label>
-                                <input id="lead-form-Website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                                <input id="lead-form-Website" name="office_fax" type="text" tabindex="-1" autocomplete="new-password" />
                             </div>
                             <div class="row-field">
                                 <input class="fld" id="lead-form-Name" name="name" placeholder="Your Name" aria-label="Your Name" autocomplete="name" />
@@ -383,6 +383,16 @@
         <a class="btn ol" href="tel:+919289668977">Call</a>
         <a class="btn k" href="#book">Book Site Visit</a>
     </div>
+
+    <dialog class="thank-you-dialog" id="thank-you-dialog" aria-labelledby="thank-you-title" aria-describedby="thank-you-message">
+        <div class="thank-you-mark" aria-hidden="true">&#10003;</div>
+        <span class="thank-you-eyebrow">ENQUIRY RECEIVED</span>
+        <h2 id="thank-you-title">Thank you for reaching out.</h2>
+        <p id="thank-you-message">Your enquiry has been received. Our team will be in touch with you soon.</p>
+        <button class="btn k thank-you-close" id="close-thank-you" type="button" autofocus>
+            Done
+        </button>
+    </dialog>
 
     <!-- Amenities Gallery Modal -->
     <div class="gm-backdrop" id="amenitiesGalleryModal" role="dialog" aria-modal="true" aria-labelledby="amenities-gallery-title" hidden>

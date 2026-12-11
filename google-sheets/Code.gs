@@ -33,7 +33,7 @@ function doPost(e) {
 
     // Ignore automated submissions caught by the hidden honeypot field.
     if (params.website && params.website.trim() !== "") {
-      return jsonOutput_({ result: "spam_ignored" });
+      return jsonOutput_({ result: "error", error: "Submission rejected." });
     }
 
     const spreadsheetId = scriptProp.getProperty("key");
