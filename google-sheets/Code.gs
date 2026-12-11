@@ -17,7 +17,7 @@ function doGet() {
   return jsonOutput_({ ok: true, message: "Lead endpoint is ready." });
 }
 
-/** Receives URL-encoded form fields from the private Node server. */
+/** Receives URL-encoded form fields from api/leads.php. */
 function doPost(e) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) {
