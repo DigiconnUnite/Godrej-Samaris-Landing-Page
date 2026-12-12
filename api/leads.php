@@ -33,7 +33,13 @@ if (strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
     fail(415, 'Expected JSON.');
 }
 
-$config = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
+try {
+    $config = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
+} catch (Throwable $e) {
+    // Report the line only: the parser's message can quote part of the secret.
+    error_log('api/config.php is broken on line ' . $e->getLine());
+    fail(503, 'api/config.php has a PHP syntax error on line ' . $e->getLine() . '.');
+}
 $scriptUrl = trim((string) ($config['GOOGLE_SCRIPT_URL'] ?? getenv('GOOGLE_SCRIPT_URL')));
 $secret = trim((string) ($config['GOOGLE_FORM_SECRET'] ?? getenv('GOOGLE_FORM_SECRET')));
 if ($scriptUrl === '' || $secret === '') {
