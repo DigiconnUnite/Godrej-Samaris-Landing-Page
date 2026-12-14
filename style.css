@@ -900,6 +900,7 @@ nav a.on {
     display: grid;
     gap: 10px;
     max-width: 520px;
+    margin-bottom: 20px;
 }
 
 .ab-list li {
