@@ -3,3 +3,6 @@ api/config.php
 api/config.php
 node_modules/
 npm-debug.log*
+
+# client voice notes and feedback stay local
+client_feedback/

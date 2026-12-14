@@ -14,15 +14,15 @@
     --serif: "Cormorant Garamond", Georgia, serif;
     --f: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
     --w: "Syne", "Plus Jakarta Sans", sans-serif;
-    --i-hero: url("./images/terrace-skyline.jpg");
-    --i-villament: url("./images/godrej-samaris-hero.webp");
-    --i-sun: url("./images/plan-2bhk-fortune.jpg");
-    --i-why: url("./images/plan-3bhk-fortune-g1.jpg");
-    --i-tower: url("./images/plan-4bhk-fortune-l1.jpg");
-    --i-green: url("./images/amenities-banner.jpg");
-    --i-future: url("./images/leisure-trail.jpg");
-    --i-3bhk: url("./images/gallery-living.jpg");
-    --i-4bhk: url("./images/gallery-lobby.jpg");
+    --i-hero: url("./images/terrace-skyline.webp");
+    --i-villament: url("./images/godrej-samaris-hero-opt.webp");
+    --i-sun: url("./images/plan-2bhk-fortune.webp");
+    --i-why: url("./images/plan-3bhk-fortune-g1.webp");
+    --i-tower: url("./images/plan-4bhk-fortune-l1.webp");
+    --i-green: url("./images/amenities-banner.webp");
+    --i-future: url("./images/leisure-trail.webp");
+    --i-3bhk: url("./images/gallery-living.webp");
+    --i-4bhk: url("./images/gallery-lobby.webp");
 }
 
 * {
@@ -148,13 +148,13 @@ h4 {
 .lb::before {
     left: 0;
     transform: translate(-42%, -50%);
-    background-image: url("./images/ornament-left.png");
+    background-image: url("./images/ornament-left.webp");
 }
 
 .lb::after {
     right: 0;
     transform: translate(42%, -50%);
-    background-image: url("./images/ornament-right.png");
+    background-image: url("./images/ornament-right.webp");
 }
 
 
@@ -446,6 +446,10 @@ nav a.on {
     margin-bottom: 8px;
 }
 
+.hero-kicker span:not(.kicker-line) {
+    white-space: nowrap;
+}
+
 .kicker-line {
     width: clamp(20px, 4vw, 56px);
     height: 1px;
@@ -632,6 +636,16 @@ nav a.on {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px 20px;
+}
+
+.hf-phase2 {
+    padding-top: 12px;
+    border-top: 1px solid rgba(244, 239, 230, 0.16);
+}
+
+.hf-bottom-row .hf-cta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
 }
 
 .hf-facts {
@@ -1484,6 +1498,14 @@ nav a.on {
     background: transparent;
     padding: 4px 16px 6px;
     font: 600 10.5px/1.2 var(--f);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.pm-phase {
+    padding: 10px 16px 0;
+    font: 600 11px/1.4 var(--f);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--gold);
@@ -3773,6 +3795,10 @@ textarea.fld {
     .hf-cta {
         justify-self: start;
     }
+    .hf-bottom-row .hf-cta {
+        grid-column: auto;
+        grid-row: auto;
+    }
     .ct {
         grid-template-columns: 1fr 1fr;
     }
@@ -4506,5 +4532,16 @@ textarea.fld {
     .anim-svg .draw-3,
     .corner-botanical .leaf-vein {
         stroke-dashoffset: 0 !important;
+    }
+}
+
+/* keep the hero heading on one line on phones */
+@media (max-width: 560px) {
+    .hero-kicker {
+        font-size: clamp(8px, 2.4vw, 9.5px);
+        letter-spacing: 0.1em;
+    }
+    .hero-kicker .kicker-line {
+        display: none;
     }
 }

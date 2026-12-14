@@ -31,7 +31,7 @@ const GALLERY_SLIDES = [{
         title: "Master Layout Plan",
         subtitle: "7.413 Acres · ~80% Open Greens · 25 Planned Destinations",
         description: "Complete 29,999.46 sq. m. IGBC Platinum estate featuring 5 high-rise towers (G+36/37), ~1 Lakh sq. ft. Cosmos & Confluence clubhouses, central vehicle-free greens, and a continuous Nature Trail.",
-        image: "./images/master-plan-full.jpg",
+        image: "./images/master-plan-full.webp",
         legendNumbers: [1, 2, 3, 4, 5, 6, 8, 11, 13, 16, 17, 25],
     },
     {
@@ -39,7 +39,7 @@ const GALLERY_SLIDES = [{
         title: "Confluence Club & Pool Deck",
         subtitle: "Club 02 Wellness · L'Occitane Spa & Pilates",
         description: "Resort-scale infinity-edge Swimming Pool and Kid’s Pool anchored by Confluence Wellness Club featuring L’Occitane Spa, Sarah Tendulkar’s Pilates Studio, Sunken Courts, and Alfresco decks.",
-        image: "./images/pool-courtyard.jpg",
+        image: "./images/pool-courtyard.webp",
         legendNumbers: [4, 5, 6, 7, 18, 20, 21, 22, 24],
     },
     {
@@ -47,7 +47,7 @@ const GALLERY_SLIDES = [{
         title: "Active Sports Zone",
         subtitle: "Multi Sports Court & Cricket Practice Pitch",
         description: "Dedicated Multi Sports Court surrounded by shaded Seating Courts, alongside a full-length Cricket Practice Pitch along the northern green belt.",
-        image: "./images/sports-court.jpg",
+        image: "./images/sports-court.webp",
         legendNumbers: [6, 7, 8, 9, 10, 12, 13, 14],
     },
     {
@@ -55,7 +55,7 @@ const GALLERY_SLIDES = [{
         title: "Yoga, Topiary & Celebration Lawns",
         subtitle: "Japanese Zen Central Landscaped Sanctuary",
         description: "Serene 4.5–5.5 acre central greens designed by Cooper Hills linking the Celebration Lawn and Feature Pavilion to Yoga Gardens, sculpted Topiary Courts, and shaded Pavilions.",
-        image: "./images/gardens-yoga.jpg",
+        image: "./images/gardens-yoga.webp",
         legendNumbers: [6, 7, 9, 10, 11, 18, 19],
     },
     {
@@ -63,7 +63,7 @@ const GALLERY_SLIDES = [{
         title: "Cosmos Club & Grand Arrival",
         subtitle: "Club 01 · Warren Tricomi Salon & Taj Dining",
         description: "Grand Main Entry with triple-height lobbies, private drop-offs serving Cosmos Social Club, Warren Tricomi Salon, Taj Fine Dining Restaurant, and private residential lift foyers.",
-        image: "./images/cosmos-arrival.jpg",
+        image: "./images/cosmos-arrival.webp",
         legendNumbers: [1, 2, 3, 4, 5, 21, 22, 23],
     },
     {
@@ -71,7 +71,7 @@ const GALLERY_SLIDES = [{
         title: "Outdoor Gym, Kids Play & Nature Trail",
         subtitle: "Every Generation Covered",
         description: "Dedicated Outdoor Gym, interactive Kid’s Play zone, indoor billiards/game rooms, Pets Park, Senior Citizen Area, and perimeter Nature Trail woven through dense tree canopies.",
-        image: "./images/leisure-trail.jpg",
+        image: "./images/leisure-trail.webp",
         legendNumbers: [11, 12, 14, 15, 16, 17, 18, 19, 25],
     },
     {
@@ -79,7 +79,7 @@ const GALLERY_SLIDES = [{
         title: "Central Podium Vista",
         subtitle: "Vehicle-Free Club-to-Garden Panorama",
         description: "Panoramic central axis bridging active play courts, Co-working gardens, Celebration Lawn, and Confluence Wellness Club without surface vehicular traffic.",
-        image: "./images/amenities-banner.jpg",
+        image: "./images/amenities-banner.webp",
         legendNumbers: [4, 5, 6, 7, 8, 9, 11, 20, 21, 22, 24],
     },
 ];
@@ -94,7 +94,7 @@ const UNIT_PLANS = [{
         priceFrom: "₹9.69 Cr* Onwards",
         carpetSqm: "152.93 sqm",
         exclusiveSqm: "34.23 sqm",
-        image: "./images/plan-3bhk-fortune-g1.jpg",
+        image: "./images/plan-3bhk-fortune-g1.webp",
         note: "3 BHK + Utility · Expansive 7'6\" deck balcony",
     },
     {
@@ -107,20 +107,20 @@ const UNIT_PLANS = [{
         priceFrom: "₹9.58 Cr* Onwards",
         carpetSqm: "152.19 sqm",
         exclusiveSqm: "33.96 sqm",
-        image: "./images/plan-3bhk-fortune-g2.jpg",
+        image: "./images/plan-3bhk-fortune-g2.webp",
         note: "3 BHK + Utility · Walk-in wardrobes & utility suite",
     },
     {
         id: "t4-3bhk-l2a",
         bhk: "3 BHK",
         tower: "Fortune (T4)",
-        variant: "Luxe-2A (+ Study)",
+        variant: "Type-2A (+ Study)",
         floors: "1st to 5th Floors",
         superSqft: "3,350+ sq. ft.",
         priceFrom: "₹10.50 Cr* Onwards",
         carpetSqm: "200.01 sqm",
         exclusiveSqm: "38.21 sqm",
-        image: "./images/plan-3bhk-fortune-l2a.jpg",
+        image: "./images/plan-3bhk-fortune-l2a.webp",
         note: "Dedicated study, puja & wrap-around terrace deck",
     },
     {
@@ -133,7 +133,7 @@ const UNIT_PLANS = [{
         priceFrom: "₹9.39 Cr* Onwards",
         carpetSqm: "148.55 sqm",
         exclusiveSqm: "35.17 sqm",
-        image: "./images/plan-3bhk-fate-g3.jpg",
+        image: "./images/plan-3bhk-fate-g3.webp",
         note: "3 BHK + Utility · Corner light-filled orientation",
     },
     {
@@ -146,72 +146,72 @@ const UNIT_PLANS = [{
         priceFrom: "₹9.65 Cr* Onwards",
         carpetSqm: "153.35 sqm",
         exclusiveSqm: "33.83 sqm",
-        image: "./images/plan-3bhk-fate-g4.jpg",
+        image: "./images/plan-3bhk-fate-g4.webp",
         note: "Private foyer & generous living-dining layout",
     },
     {
         id: "t5-3bhk-l3a",
         bhk: "3 BHK",
         tower: "Fate (T5)",
-        variant: "Luxe-3A (+ Study)",
+        variant: "Type-3A (+ Study)",
         floors: "1st to 5th Floors",
         superSqft: "3,380+ sq. ft.",
         priceFrom: "₹10.65 Cr* Onwards",
         carpetSqm: "202.56 sqm",
         exclusiveSqm: "38.55 sqm",
-        image: "./images/plan-3bhk-fate-l3a.jpg",
+        image: "./images/plan-3bhk-fate-l3a.webp",
         note: "Dedicated study & oversized garden-facing deck",
     },
     {
         id: "t4-4bhk-l1",
         bhk: "4 BHK",
         tower: "Fortune (T4)",
-        variant: "Luxe-1",
+        variant: "Type-1",
         floors: "1st to 34th Floors",
         superSqft: "3,750 sq. ft.",
         priceFrom: "₹12.10 Cr* Onwards",
         carpetSqm: "194.57 sqm",
         exclusiveSqm: "42.91 sqm",
-        image: "./images/plan-4bhk-fortune-l1.jpg",
+        image: "./images/plan-4bhk-fortune-l1.webp",
         note: "4 BHK + Utility · 27'4\" living-dining + puja & store",
     },
     {
         id: "t4-4bhk-l2",
         bhk: "4 BHK",
         tower: "Fortune (T4)",
-        variant: "Luxe-2",
+        variant: "Type-2",
         floors: "6th to 34th Floors",
         superSqft: "3,735 sq. ft.",
         priceFrom: "₹11.95 Cr* Onwards",
         carpetSqm: "192.44 sqm",
         exclusiveSqm: "44.91 sqm",
-        image: "./images/plan-4bhk-fortune-l2.jpg",
+        image: "./images/plan-4bhk-fortune-l2.webp",
         note: "4 BHK + Utility · Wrap-around dual-aspect balconies",
     },
     {
         id: "t5-4bhk-l3",
         bhk: "4 BHK",
         tower: "Fate (T5)",
-        variant: "Luxe-3",
+        variant: "Type-3",
         floors: "6th to 34th Floors",
         superSqft: "3,750 sq. ft.",
         priceFrom: "₹12.15 Cr* Onwards",
         carpetSqm: "193.47 sqm",
         exclusiveSqm: "45.37 sqm",
-        image: "./images/plan-4bhk-fate-l3.jpg",
+        image: "./images/plan-4bhk-fate-l3.webp",
         note: "Expansive exclusive balcony zones & park vistas",
     },
     {
         id: "t5-4bhk-l4",
         bhk: "4 BHK",
         tower: "Fate (T5)",
-        variant: "Luxe-4",
+        variant: "Type-4",
         floors: "1st to 34th Floors",
         superSqft: "3,723 sq. ft.",
         priceFrom: "₹11.80 Cr* Onwards",
         carpetSqm: "192.31 sqm",
         exclusiveSqm: "45.22 sqm",
-        image: "./images/plan-4bhk-fate-l4.jpg",
+        image: "./images/plan-4bhk-fate-l4.webp",
         note: "Private utility, store & puja suite · 4 / core",
     },
 ];
@@ -538,7 +538,7 @@ const renderGalleryThumbnails = () => {
         aria-label="View ${slide.title}"
         data-slide-idx="${idx}"
       >
-        <img src="${slide.image}" alt="${slide.title}" />
+        <img loading="lazy" decoding="async" src="${slide.image}" alt="${slide.title}" />
         <div class="gm-thumb-text">
           <span class="gm-thumb-idx">${String(idx + 1).padStart(2, "0")}</span>
           <span class="gm-thumb-title">${slide.title}</span>
@@ -773,12 +773,12 @@ floorModal.addEventListener("click", (e) => {
    PROJECT GALLERY LIGHTBOX
    ======================================================== */
 const GALLERY_LIGHTBOX_ITEMS = [
-    { src: "./images/gallery-towers.jpg", sub: "36-Storey Glass Towers & Reflecting Water Courts" },
-    { src: "./images/gallery-pool.jpg", sub: "Infinity Pool Deck & Sunken Courtyard Lounge" },
-    { src: "./images/gallery-lobby.jpg", sub: "Triple-Height Grand Arrival Lobby & Lounge" },
-    { src: "./images/gallery-living.jpg", sub: "Italian Marble Living Suite & Parkland Deck" },
-    { src: "./images/gallery-zen.jpg", sub: "Japanese Zen Landscaped Court & Yoga Pavilion" },
-    { src: "./images/terrace-skyline.jpg", sub: "Panoramic Sky Terrace Overlooking Golf Course Greens" },
+    { src: "./images/gallery-towers.webp", sub: "36-Storey Glass Towers & Reflecting Water Courts" },
+    { src: "./images/gallery-pool.webp", sub: "Infinity Pool Deck & Sunken Courtyard Lounge" },
+    { src: "./images/gallery-lobby.webp", sub: "Triple-Height Grand Arrival Lobby & Lounge" },
+    { src: "./images/gallery-living.webp", sub: "Italian Marble Living Suite & Parkland Deck" },
+    { src: "./images/gallery-zen.webp", sub: "Japanese Zen Landscaped Court & Yoga Pavilion" },
+    { src: "./images/terrace-skyline.webp", sub: "Panoramic Sky Terrace Overlooking Golf Course Greens" },
 ];
 
 const galleryLightbox = $("#galleryLightbox");
