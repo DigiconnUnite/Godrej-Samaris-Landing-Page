@@ -1016,7 +1016,7 @@ nav a.on {
 
 .ab-cards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 14px;
 }
 
@@ -1285,6 +1285,7 @@ nav a.on {
     border-radius: 16px;
     border: 1px solid var(--ln-soft);
     background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(20px);
 }
 
 .spec-kicker {
@@ -1874,7 +1875,7 @@ nav a.on {
     position: relative;
     z-index: 3;
     display: grid;
-    grid-template-columns: 1.05fr 1.25fr 1.65fr;
+    grid-template-columns: 1.5fr 1.25fr 1.65fr;
     gap: clamp(20px, 3vw, 40px);
     align-items: center;
 }
@@ -2278,8 +2279,7 @@ textarea.fld {
     max-height: calc(100dvh - 24px);
     margin: auto;
     padding: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     border: 0;
     background: transparent;
     color: var(--ink);
@@ -2291,9 +2291,9 @@ textarea.fld {
     backdrop-filter: blur(8px);
 }
 
-.scroll-popup-card {
+.scroll-popup-card,
+.scroll-popup-form-host {
     position: relative;
-    scroll-behavior: smooth;
 }
 
 .scroll-popup-close {
