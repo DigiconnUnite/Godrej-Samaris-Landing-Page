@@ -336,9 +336,9 @@ if (scrollPopup) {
     let bookingCardMoved = false;
     const restoreBookingCard = () => {
         if (!bookingCardMoved) return;
-        const nextSibling = bookingCardNextSibling && bookingCardNextSibling.parentNode === bookingCardParent
-            ? bookingCardNextSibling
-            : null;
+        const nextSibling = bookingCardNextSibling && bookingCardNextSibling.parentNode === bookingCardParent ?
+            bookingCardNextSibling :
+            null;
         bookingCardParent.insertBefore(bookingCard, nextSibling);
         bookingCardMoved = false;
     };
@@ -386,12 +386,11 @@ form.onsubmit = async(e) => {
         $("#lead-form-Name").value.trim() &&
         /^[0-9+\s-]{8,15}$/.test($("#lead-form-Phone").value.trim()) &&
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#lead-form-Email").value.trim()) &&
-        $("#lead-form-Interest").value &&
-        $("#lead-form-Consent").checked;
+        $("#lead-form-Interest").value;
 
     if (!ok) {
         formStatus.textContent =
-            "Please enter your name, a valid phone number and email, your interest, and accept the consent.";
+            "Please enter your name, a valid phone number and email, and your interest.";
         return;
     }
 
@@ -438,17 +437,6 @@ form.onsubmit = async(e) => {
         submitButton.disabled = false;
     }
 };
-
-const consentToggle = $("#consentToggle");
-const consentDetails = $("#consentDetails");
-if (consentToggle && consentDetails) {
-    consentToggle.addEventListener("click", () => {
-        const isOpen = consentDetails.hidden;
-        consentDetails.hidden = !isOpen;
-        consentToggle.setAttribute("aria-expanded", String(isOpen));
-        consentToggle.classList.toggle("open", isOpen);
-    });
-}
 
 $("#close-thank-you").addEventListener("click", () => thankYouDialog.close());
 thankYouDialog.addEventListener("click", (event) => {
@@ -613,34 +601,46 @@ const closeAmenitiesModal = () => {
   document.body.style.overflow = "";
 };
 
-renderGalleryLegend();
-renderGalleryThumbnails();
+if (galleryModal && galGalleryView && galLegendView && galLegendToggle) {
+  renderGalleryLegend();
+  renderGalleryThumbnails();
 
-$("#openAmenitiesBtn").onclick = openAmenitiesModal;
-document.querySelectorAll(".hl-open-amenities").forEach((btn) => {
-    btn.addEventListener("click", openAmenitiesModal);
-});
-$("#galCloseBtn").onclick = closeAmenitiesModal;
-$("#galPrev").onclick = () => {
-  galIndex = (galIndex - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length;
-  updateGallerySlide();
-};
-$("#galNext").onclick = () => {
-  galIndex = (galIndex + 1) % GALLERY_SLIDES.length;
-  updateGallerySlide();
-};
-galLegendToggle.onclick = () => setGalleryLegendMode(!galShowLegend);
+  const openAmenitiesBtn = $("#openAmenitiesBtn");
+  if (openAmenitiesBtn) openAmenitiesBtn.onclick = openAmenitiesModal;
+  document.querySelectorAll(".hl-open-amenities").forEach((btn) => {
+      btn.addEventListener("click", openAmenitiesModal);
+  });
+  const galCloseBtn = $("#galCloseBtn");
+  if (galCloseBtn) galCloseBtn.onclick = closeAmenitiesModal;
+  const galPrev = $("#galPrev");
+  if (galPrev) {
+    galPrev.onclick = () => {
+      galIndex = (galIndex - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length;
+      updateGallerySlide();
+    };
+  }
+  const galNext = $("#galNext");
+  if (galNext) {
+    galNext.onclick = () => {
+      galIndex = (galIndex + 1) % GALLERY_SLIDES.length;
+      updateGallerySlide();
+    };
+  }
+  galLegendToggle.onclick = () => setGalleryLegendMode(!galShowLegend);
 
-const bookFromGallery = () => {
-  closeAmenitiesModal();
-  scrollToBookForm("Site Visit", "Interested in a guided site & amenities tour.");
-};
-$("#galBookBtn").onclick = bookFromGallery;
-$("#galLegendBookBtn").onclick = bookFromGallery;
+  const bookFromGallery = () => {
+    closeAmenitiesModal();
+    scrollToBookForm("Site Visit", "Interested in a guided site & amenities tour.");
+  };
+  const galBookBtn = $("#galBookBtn");
+  if (galBookBtn) galBookBtn.onclick = bookFromGallery;
+  const galLegendBookBtn = $("#galLegendBookBtn");
+  if (galLegendBookBtn) galLegendBookBtn.onclick = bookFromGallery;
 
-galleryModal.addEventListener("click", (e) => {
-  if (e.target === galleryModal) closeAmenitiesModal();
-});
+  galleryModal.addEventListener("click", (e) => {
+    if (e.target === galleryModal) closeAmenitiesModal();
+  });
+}
 
 /* ========================================================
    FLOOR PLANS MODAL
@@ -1292,4 +1292,43 @@ window.addEventListener("keydown", (e) => {
             );
         });
     }
+})();
+
+/* ---------- Bottom-Right Quick Action Dock (Call & WhatsApp) ---------- */
+(() => {
+    const qaDock = document.getElementById("qaDock");
+    const qaTrigger = document.getElementById("qaTrigger");
+    const qaMenu = document.getElementById("qaMenu");
+    if (!qaDock || !qaTrigger || !qaMenu) return;
+
+    const setOpen = (isOpen) => {
+        qaDock.classList.toggle("open", isOpen);
+        qaTrigger.setAttribute("aria-expanded", String(isOpen));
+        qaMenu.setAttribute("aria-hidden", String(!isOpen));
+    };
+
+    qaTrigger.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setOpen(!qaDock.classList.contains("open"));
+    });
+
+    qaMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            setOpen(false);
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+        if (qaDock.classList.contains("open") && !qaDock.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && qaDock.classList.contains("open")) {
+            const focusInside = qaDock.contains(document.activeElement);
+            setOpen(false);
+            if (focusInside) qaTrigger.focus();
+        }
+    });
 })();
