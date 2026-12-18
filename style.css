@@ -4535,7 +4535,9 @@ textarea.fld {
     }
 }
 
+
 /* keep the hero heading on one line on phones */
+
 @media (max-width: 560px) {
     .hero-kicker {
         font-size: clamp(8px, 2.4vw, 9.5px);
@@ -4545,6 +4547,8 @@ textarea.fld {
         display: none;
     }
 }
+
+
 /* ============================================================
    Bottom-Right Quick Action Dock (Call & WhatsApp)
    ============================================================ */
