@@ -4801,3 +4801,24 @@ textarea.fld {
         }
     }
 }
+
+.developed_by {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    font: 600 15px/1.4 var(--f);
+    color: var(--gold);
+}
+
+.developed_by a {
+    color: rgba(244, 239, 230, 0.86);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 15px;
+}
+
+.developed_by a:hover {
+    color: var(--gold-bright);
+}
